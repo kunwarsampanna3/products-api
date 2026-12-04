@@ -1,9 +1,10 @@
 @startuml
 
-class Product {
+abstract class Product {
   - id : Long
   - name : String
   - price : double
+  + {abstract} getSummary() : String
   + getId() : Long
   + getName() : String
   + getPrice() : double
@@ -12,29 +13,54 @@ class Product {
   + setPrice(price : double) : void
 }
 
-class ProductService {
-  - products : List<Product>
-  - nextId : Long
-  + getAllProducts() : List<Product>
-  + getProductById(id : Long) : Optional<Product>
-  + addProduct(product : Product) : Product
-  + deleteProduct(id : Long) : void
-  + findByName(name : String) : List<Product>
-}
-
 class ProductController {
   - productService : ProductService
+  + ProductController(productService : ProductService)
   + getAllProducts() : List<Product>
+  + getSummaries() : List<String>
   + search(name : String) : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : DigitalProduct) : Product
+  + addDigitalProduct(product : DigitalProduct) : Product
+  + addPhysicalProduct(product : PhysicalProduct) : Product
+  + deleteProduct(id : Long) : void
+}
+
+class ProductService {
+  - repository : ProductRepository
+  + ProductService(repository : ProductRepository)
+  + getAllProducts() : List<Product>
   + getProductById(id : Long) : Product
   + addProduct(product : Product) : Product
   + deleteProduct(id : Long) : void
+  + getAllSummaries() : List<String>
+  + findByName(name : String) : List<Product>
 }
 
-' ..> is a dependency: DASHED line, open arrow
-ProductController ..> ProductService
+interface ProductRepository {
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
 
-' --> is an association: SOLID line
-ProductService --> Product
+class InMemoryProductRepository {
+  - store : Map<Long, Product>
+  - nextId : Long
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+' <|.. realisation (implements): DASHED with hollow triangle
+ProductRepository <|.. InMemoryProductRepository
+
+' ..> dependency (uses): DOTTED with open arrowhead
+ProductController ..> ProductService
+ProductService ..> ProductRepository
+
+' --> association: SOLID line
+InMemoryProductRepository --> Product
 
 @enduml
