@@ -1,0 +1,152 @@
+@startuml class-diagram
+title products-api: class diagram
+skinparam classAttributeIconSize 0
+skinparam nodesep 45
+skinparam ranksep 55
+hide empty members
+
+' ---------- Controller layer ----------
+class ProductController <<RestController>> {
+  - productService : ProductService
+  + ProductController(productService : ProductService)
+  + getAllProducts() : List<Product>
+  + getSummaries() : List<String>
+  + search(name : String) : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : DigitalProduct) : Product
+  + addDigitalProduct(product : DigitalProduct) : Product
+  + addPhysicalProduct(product : PhysicalProduct) : Product
+  + deleteProduct(id : Long) : void
+}
+
+class CustomerController <<RestController>> {
+  + getById(id : Long) : Customer
+}
+
+class AddressController <<RestController>> {
+  + getById(id : Long) : Address
+}
+
+class HelloController <<RestController>> {
+  + hello() : String
+  + status() : String
+  + goodbye() : String
+}
+
+class GlobalExceptionHandler <<ControllerAdvice>> {
+  + handleNotFound(ex : ProductNotFoundException) : ResponseEntity<ErrorResponse>
+}
+
+class ErrorResponse {
+  - message : String
+  - status : int
+  - timestamp : LocalDateTime
+  + ErrorResponse(message : String, status : int)
+}
+
+' ---------- Service layer ----------
+class ProductService <<Service>> {
+  - repository : ProductRepository
+  + ProductService(repository : ProductRepository)
+  + getAllProducts() : List<Product>
+  + getProductById(id : Long) : Product
+  + addProduct(product : Product) : Product
+  + deleteProduct(id : Long) : void
+  + getAllSummaries() : List<String>
+  + findByName(name : String) : List<Product>
+}
+
+class ProductNotFoundException {
+  + ProductNotFoundException(id : Long)
+}
+class RuntimeException
+
+' ---------- Repository layer ----------
+interface ProductRepository <<interface>> {
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+class InMemoryProductRepository <<Repository>> {
+  - store : Map<Long, Product>
+  - nextId : Long
+  + InMemoryProductRepository()
+  + findAll() : List<Product>
+  + findById(id : Long) : Optional<Product>
+  + save(product : Product) : Product
+  + delete(id : Long) : void
+}
+
+' ---------- Model ----------
+abstract class Product <<abstract>> {
+  - id : Long
+  - name : String
+  - price : double
+  + Product(id : Long, name : String, price : double)
+  + {abstract} getSummary() : String
+  + setPrice(price : double) : void
+}
+
+interface Discountable <<interface>> {
+  + applyDiscount(rate : double) : void
+  + getDiscountedPrice() : double
+}
+
+class DigitalProduct {
+  - downloadUrl : String
+  - fileSizeMB : double
+  - discountedPrice : double
+  + getSummary() : String
+  + applyDiscount(rate : double) : void
+  + getDiscountedPrice() : double
+}
+
+class PhysicalProduct {
+  - weightKg : double
+  - dimensions : String
+  - discountedPrice : double
+  + getSummary() : String
+  + applyDiscount(rate : double) : void
+  + getDiscountedPrice() : double
+}
+
+class Customer {
+  - id : Long
+  - name : String
+  - email : String
+  - address : Address
+}
+
+class Address {
+  - street : String
+  - city : String
+  - postcode : String
+}
+
+' inheritance: solid line, hollow triangle at the parent
+Product <|-- DigitalProduct
+Product <|-- PhysicalProduct
+RuntimeException <|-- ProductNotFoundException
+
+' realisation: dashed line, hollow triangle at the interface
+Discountable <|.. DigitalProduct
+Discountable <|.. PhysicalProduct
+ProductRepository <|.. InMemoryProductRepository
+
+' association: a field of that type
+ProductController --> ProductService
+ProductService --> ProductRepository
+InMemoryProductRepository --> "*" Product : store
+Customer --> Address
+
+' dependency: uses, throws or handles, no field
+ProductService ..> ProductNotFoundException : throws
+GlobalExceptionHandler ..> ProductNotFoundException : handles
+GlobalExceptionHandler ..> ErrorResponse : creates
+CustomerController ..> Customer : creates
+AddressController ..> Address : creates
+
+note "Most getters, setters and no-argument\nconstructors are omitted. Person is not\nshown because no other class uses it." as N
+@enduml

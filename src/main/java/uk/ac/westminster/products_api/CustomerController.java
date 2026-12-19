@@ -1,5 +1,6 @@
 package uk.ac.westminster.products_api;
 
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -9,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/customers")
 public class CustomerController {
 
+    @Operation(summary = "Get a sample customer by ID",
+            description = "Returns the same sample customer for every id, so it never responds 404.")
     @GetMapping("/{id}")
     public Customer getById(@PathVariable Long id) {
 
