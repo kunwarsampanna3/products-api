@@ -60,4 +60,3 @@ Storage is in memory to keep the scope on object-oriented design. The cost is th
 | LO4 | Architecture rationale above; `TESTING-NOTES.md` | Missing: sustainability and ethics points (Lecture 10) |
 | LO5 | Figures 1–4; Git history; AI use below | Done |
 
-
