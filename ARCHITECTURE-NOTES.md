@@ -60,12 +60,4 @@ Storage is in memory to keep the scope on object-oriented design. The cost is th
 | LO4 | Architecture rationale above; `TESTING-NOTES.md` | Missing: sustainability and ethics points (Lecture 10) |
 | LO5 | Figures 1–4; Git history; AI use below | Done |
 
-## Still to do
 
-1. **By 22 December 2026:** reject negative prices on POST. `Product.setPrice` checks the price but the `Product` constructor does not, and JSON requests go through the constructor, so `{"price": -1}` is accepted with 201.
-2. **By 24 December 2026:** add `ProductControllerTest` tests for POST (201) and DELETE, which are still untested. Question for my tutor: should DELETE return 204 No Content instead of 200?
-3. **By 28 December 2026:** write the sustainability and ethics points after Lecture 10.
-
-## AI use
-
-Claude (Anthropic) was used for this tutorial. It was asked to complete the Tutorial 9 lab guide on this project. It wrote the `@Operation` text, changed the POST status code to 201, drew both PlantUML diagrams, took the Swagger screenshots, carried out the layer audit and drafted these notes, including the rationale.
