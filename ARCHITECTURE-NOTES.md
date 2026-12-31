@@ -58,5 +58,5 @@ Storage is in memory to keep the scope on object-oriented design. The cost is th
 | LO2 | 200, 201 and 404 checked against the running app; `GlobalExceptionHandler`; constructor injection | Not sure: DELETE returns 200, not 204 |
 | LO3 | Layer audit above; `ProductRepository`; 22 passing tests including Mockito and the `@WebMvcTest` in `ProductControllerTest` | Done |
 | LO4 | Architecture rationale above; `TESTING-NOTES.md` | Missing: sustainability and ethics points (Lecture 10) |
-| LO5 | Figures 1–4; Git history; AI use below | Done |
+| LO5 | Figures 1–4; Git history| Done |
 
